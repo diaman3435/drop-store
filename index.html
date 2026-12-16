@@ -1,17 +1,133 @@
-Alibaba тощо) з:
-- Назвами товарів
-- Цінами закупки
-- Фото товарів
-- Описами
+0.3);
+        }
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+        .benefits {
+            background: #f0f7ff;
+            padding: 15px 20px;
+            margin: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .benefits h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+        .benefits li {
+            font-size: 12px;
+            color: #666;
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        .footer-text {
+            text-align: center;
+            padding: 15px 20px;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #eee;
+        }
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔥 Туристичний Ліхтар</h1>
+            <p>CAMPING MH-5800T з павербанком</p>
+        </div>
 
-**Можете надати:**
-1. Правильне посилання на сторінку постачальника з товарами?
-2. Або вставити HTML-код сторінки інтернет-магазину з реальними товарами?
+        <!-- Slider -->
+        <div class="slider">
+            <div class="slide active">
+                <img src="https://www.websklad.biz.ua/storage/2381/conversions/88-thumb.jpg" alt="Ліхтар CAMPING MH-5800T чорний">
+            </div>
+            <div class="slide">
+                <img src="https://www.websklad.biz.ua/storage/7371/conversions/2564495220_w640_h640_2564495220-thumb.jpg" alt="Ліхтар CAMPING MH-5800T коричневий">
+            </div>
+            <div class="slide">
+                <img src="https://www.websklad.biz.ua/storage/14086/conversions/cjvfivcjif-thumb.jpg" alt="Ліхтар CAMPING MH-5800T синій">
+            </div>
+            <div class="slide-nav">
+                <span class="slide-dot active" onclick="showSlide(0)"></span>
+                <span class="slide-dot" onclick="showSlide(1)"></span>
+                <span class="slide-dot" onclick="showSlide(2)"></span>
+            </div>
+        </div>
 
-Тоді я зможу:
-- Вибрати найбільш маржинальний товар
-- Встановити роздрібну ціну з мінімум 800 грн (1067% / 1200%)
-- Створити мобільний лендинг з формою замовлення
-- Підготувати звіт для Telegram з рекламним текстом та налаштуваннями кампанії
+        <!-- Pricing -->
+        <div class="pricing">
+            <div class="price-row">
+                <span class="price-label">Звичайна ціна:</span>
+                <span class="old-price">1247 грн</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">Ваша ціна СЬОГОДНІ:</span>
+                <span class="price-value">1077 грн</span>
+            </div>
+            <div class="savings">
+                💰 Економія: 170 грн (13.6% знижка)
+            </div>
+        </div>
 
-Чекаю на коректні дані! 📦
+        <!-- Features -->
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">☀️</div>
+                <div class="feature-text">
+                    <h3>Сонячна батарея</h3>
+                    <p>Заряджається від сонця — не потрібні батарейки!</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔋</div>
+                <div class="feature-text">
+                    <h3>Павербанк для телефону</h3>
+                    <p>Вбудований акумулятор для підзарядки гаджетів</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💡</div>
+                <div class="feature-text">
+                    <h3>6+1 LED режимів</h3>
+                    <p>Гарний світ + режим SOS для екстреної ситуації</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎒</div>
+                <div class="feature-text">
+                    <h3>Компактний дизайн</h3>
+                    <p>Складаний ліхтар легко поміщається в рюкзак</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits -->
+        <div class="benefits">
+            <h4>✅ Чому вибрати саме цей ліхтар?</h4>
+            <ul>
+                <li>Надійність перевірена турист
