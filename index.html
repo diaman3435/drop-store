@@ -1,8 +1,179 @@
-function() {
-                this.style.borderColor = '#ddd';
-                this.style.boxShadow = 'none';
-            });
-        });
-    </script>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Офіційний магазин — Швидке замовлення</title>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;">
+
+<div style="max-width:480px;margin:0 auto;background:#ffffff;min-height:100vh;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+  <div style="background:#0f172a;color:#fff;text-align:center;padding:10px;font-size:13px;font-weight:700;letter-spacing:0.5px;">
+    🔥 АКЦІЯ ТИЖНЯ • ВІДПРАВКА СЬОГОДНІ НОВОЮ ПОШТОЮ
+  </div>
+
+  <div style="padding:16px;">
+    <div style="position:relative;border-radius:16px;overflow:hidden;background:#f8fafc;border:1px solid #e2e8f0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;">
+      <img id="mainPhoto" src="" alt="Товар" style="width:100%;height:100%;object-fit:contain;">
+      <div style="position:absolute;top:12px;left:12px;background:#ef4444;color:#fff;padding:6px 12px;border-radius:8px;font-weight:800;font-size:13px;">ХІТ ПРОДАЖІВ</div>
+    </div>
+    <div id="thumbs" style="display:flex;gap:10px;margin-top:10px;justify-content:center;"></div>
+
+    <h1 id="pTitle" style="font-size:22px;font-weight:800;line-height:1.25;margin:18px 0 8px;">Завантаження...</h1>
+    <p id="pSub" style="font-size:15px;color:#475569;margin:0 0 16px;line-height:1.4;"></p>
+
+    <div style="background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <div>
+        <div style="font-size:12px;color:#64748b;text-transform:uppercase;font-weight:700;">Ціна зі знижкою:</div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-top:2px;">
+          <span id="pPrice" style="font-size:28px;font-weight:900;color:#16a34a;"></span>
+          <span id="pOldPrice" style="font-size:16px;color:#94a3b8;text-decoration:line-through;"></span>
+        </div>
+      </div>
+      <div style="background:#dcfce7;color:#15803d;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;">В НАЯВНОСТІ</div>
+    </div>
+
+    <div id="pFeatures" style="margin-bottom:22px;display:flex;flex-direction:column;gap:10px;"></div>
+
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:16px;padding:18px;">
+      <div style="font-size:18px;font-weight:800;margin-bottom:4px;text-align:center;">Оформити замовлення</div>
+      <div style="font-size:13px;color:#64748b;margin-bottom:14px;text-align:center;">Без передоплати • Оплата при отриманні на пошті</div>
+
+      <form id="orderForm" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="text" id="cName" placeholder="Ваше ім'я та прізвище" required style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff;">
+        <input type="tel" id="cPhone" placeholder="+38 (0__) ___-__-__" required style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff;">
+        <div style="position:relative;">
+          <input type="text" id="cCity" placeholder="Почніть вводити місто (напр. Одеса)..." autocomplete="off" required style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff;">
+          <div id="cityList" style="display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #cbd5e1;border-radius:10px;max-height:180px;overflow-y:auto;z-index:20;box-shadow:0 10px 20px rgba(0,0,0,0.1);"></div>
+        </div>
+        <select id="cWarehouse" required style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff;">
+          <option value="">Спочатку оберіть місто вище...</option>
+        </select>
+        <button type="submit" id="subBtn" style="width:100%;padding:16px;background:#16a34a;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.3);">ЗАМОВИТИ ЗІ ЗНИЖКОЮ</button>
+      </form>
+      <div id="msgBox" style="display:none;margin-top:14px;padding:14px;border-radius:10px;background:#dcfce7;color:#15803d;font-weight:700;text-align:center;font-size:15px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let CURRENT_PRODUCT = {};
+
+fetch('product.json?v=' + Date.now())
+  .then(r => r.json())
+  .then(p => {
+    CURRENT_PRODUCT = p;
+    document.getElementById('pTitle').textContent = p.title || '';
+    document.getElementById('pSub').textContent = p.subtitle || '';
+    document.getElementById('pPrice').textContent = (p.price || 0) + ' грн';
+    document.getElementById('pOldPrice').textContent = (p.oldPrice || 0) + ' грн';
+
+    const mainImg = document.getElementById('mainPhoto');
+    const thumbs = document.getElementById('thumbs');
+    if (p.photos && p.photos.length) {
+      mainImg.src = p.photos[0];
+      p.photos.forEach(src => {
+        const t = document.createElement('img');
+        t.src = src;
+        t.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid #cbd5e1;cursor:pointer;';
+        t.onclick = () => mainImg.src = src;
+        thumbs.appendChild(t);
+      });
+    }
+
+    const featBox = document.getElementById('pFeatures');
+    (p.features || []).forEach(f => {
+      const d = document.createElement('div');
+      d.style.cssText = 'display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;color:#1e293b;';
+      d.innerHTML = '<span style="color:#16a34a;font-weight:900;">✔</span><span>' + f + '</span>';
+      featBox.appendChild(d);
+    });
+  });
+
+const cityInput = document.getElementById('cCity');
+const cityList = document.getElementById('cityList');
+const whSelect = document.getElementById('cWarehouse');
+let cityTimer;
+
+cityInput.addEventListener('input', () => {
+  clearTimeout(cityTimer);
+  const q = cityInput.value.trim();
+  if (q.length < 2) { cityList.style.display = 'none'; return; }
+  cityTimer = setTimeout(async () => {
+    try {
+      const r = await fetch('https://novaposhta.ua', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({modelName:'Address',calledMethod:'searchSettlements',methodProperties:{CityName:q,Limit:'10',Page:'1'}})
+      });
+      const j = await r.json();
+      const items = j.data && j.data[0] ? j.data[0].Addresses : [];
+      cityList.innerHTML = '';
+      if (!items.length) { cityList.style.display = 'none'; return; }
+      items.forEach(it => {
+        const div = document.createElement('div');
+        div.textContent = it.Present;
+        div.style.cssText = 'padding:10px 14px;cursor:pointer;border-bottom:1px solid #f1f5f9;font-size:14px;';
+        div.onclick = () => {
+          cityInput.value = it.Present;
+          cityList.style.display = 'none';
+          loadWarehouses(it.DeliveryCity);
+        };
+        cityList.appendChild(div);
+      });
+      cityList.style.display = 'block';
+    } catch(e) {}
+  }, 300);
+});
+
+async function loadWarehouses(cityRef) {
+  whSelect.innerHTML = '<option value="">Завантаження відділень...</option>';
+  try {
+    const r = await fetch('https://novaposhta.ua', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({modelName:'Address',calledMethod:'getWarehouses',methodProperties:{CityRef:cityRef,Limit:'150'}})
+    });
+    const j = await r.json();
+    whSelect.innerHTML = '<option value="">Оберіть відділення або поштомат...</option>';
+    (j.data || []).forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w.Description;
+      opt.textContent = w.Description;
+      whSelect.appendChild(opt);
+    });
+  } catch(e) {
+    whSelect.innerHTML = '<option value="Вказати менеджеру">Вказати відділення менеджеру</option>';
+  }
+}
+
+document.getElementById('orderForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('subBtn');
+  btn.disabled = true; btn.textContent = 'Відправка...';
+  const payload = {
+    date: new Date().toLocaleString('uk-UA'),
+    name: document.getElementById('cName').value,
+    phone: document.getElementById('cPhone').value,
+    city: cityInput.value + ' | ' + whSelect.value,
+    product: CURRENT_PRODUCT.title || 'Товар з сайту',
+    price: CURRENT_PRODUCT.price || 0,
+    cost: CURRENT_PRODUCT.cost || 0
+  };
+  try {
+    await fetch('https://make.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    document.getElementById('orderForm').style.display = 'none';
+    const mb = document.getElementById('msgBox');
+    mb.textContent = '✅ Заявку прийнято! Менеджер зв\'яжеться з вами найближчим часом.';
+    mb.style.display = 'block';
+  } catch(err) {
+    btn.disabled = false; btn.textContent = 'ЗАМОВИТИ ЗІ ЗНИЖКОЮ';
+  }
+});
+</script>
 </body>
 </html>
