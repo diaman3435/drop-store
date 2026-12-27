@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
@@ -6,6 +6,19 @@
 <meta name="theme-color" content="#0f172a">
 <meta name="description" content="Замовлення з доставкою Новою Поштою. Оплата при отриманні, без передоплати.">
 <title>Замовлення з доставкою Новою Поштою</title>
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1168635174979064');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1168635174979064&ev=PageView&noscript=1"/></noscript>
 </head>
 <body style="margin:0;padding:0;background:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0f172a;-webkit-text-size-adjust:100%;">
 
@@ -43,6 +56,10 @@
       <div id="pSave" style="margin-top:8px;font-size:14px;font-weight:700;color:#b91c1c;"></div>
     </div>
 
+    <div style="display:flex;align-items:center;gap:8px;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;font-weight:700;color:#9a3412;">
+      <span style="font-size:16px;">🔥</span> Обмежена кількість за акційною ціною — товар активно розкуповують
+    </div>
+
     <button type="button" data-scroll="1" style="width:100%;padding:19px 12px;background:linear-gradient(180deg,#f97316 0%,#ea580c 100%);color:#fff;border:none;border-radius:16px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(234,88,12,0.35);font-family:inherit;">ЗАМОВИТИ ЗІ ЗНИЖКОЮ</button>
     <div style="text-align:center;font-size:13px;color:#64748b;margin-top:10px;">Без передоплати. Платите лише на пошті.</div>
 
@@ -50,6 +67,25 @@
     <section style="margin-top:30px;">
       <h2 style="font-size:21px;font-weight:900;margin:0 0 14px;">Чому варто обрати</h2>
       <div id="pFeatures" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <!-- Для кого ідеально підійде -->
+    <section style="margin-top:32px;">
+      <h2 style="font-size:21px;font-weight:900;margin:0 0 14px;">Для кого ідеально підійде</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;gap:14px;align-items:center;background:#f8fafc;border-radius:16px;padding:14px;">
+          <div style="flex:0 0 48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,0.08);display:flex;align-items:center;justify-content:center;font-size:24px;">🐾</div>
+          <div><div style="font-weight:800;font-size:15px;">Власникам котів та собак</div><div style="font-size:13px;color:#475569;margin-top:2px;">Збирає шерсть з підлоги щодня, без вашої участі</div></div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;background:#f8fafc;border-radius:16px;padding:14px;">
+          <div style="flex:0 0 48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,0.08);display:flex;align-items:center;justify-content:center;font-size:24px;">🍞</div>
+          <div><div style="font-weight:800;font-size:15px;">Для кухні та коридору</div><div style="font-size:13px;color:#475569;margin-top:2px;">Прибирає крихти та пісок з взуття щодня</div></div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;background:#f8fafc;border-radius:16px;padding:14px;">
+          <div style="flex:0 0 48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,0.08);display:flex;align-items:center;justify-content:center;font-size:24px;">🎁</div>
+          <div><div style="font-weight:800;font-size:15px;">На подарунок</div><div style="font-size:13px;color:#475569;margin-top:2px;">Стильна коробка та корисна річ у дім</div></div>
+        </div>
+      </div>
     </section>
 
     <!-- Як це працює -->
@@ -97,12 +133,19 @@
         <input type="text" id="cName" autocomplete="name" placeholder="Олена Коваленко" required minlength="2" maxlength="80" style="width:100%;box-sizing:border-box;padding:15px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;background:#fff;font-family:inherit;">
 
         <label for="cPhone" style="font-size:14px;font-weight:700;margin-bottom:-6px;">Телефон</label>
-        <input type="tel" id="cPhone" autocomplete="tel" inputmode="tel" placeholder="+380 __ ___ __ __" required maxlength="22" style="width:100%;box-sizing:border-box;padding:15px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;background:#fff;font-family:inherit;">
+        <input type="tel" id="cPhone" autocomplete="tel" inputmode="tel" placeholder="+38 (0__) ___-__-__" required maxlength="19" style="width:100%;box-sizing:border-box;padding:15px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;background:#fff;font-family:inherit;">
 
         <label for="cCity" style="font-size:14px;font-weight:700;margin-bottom:-6px;">Місто</label>
         <div style="position:relative;">
           <input type="text" id="cCity" autocomplete="off" placeholder="Почніть вводити, напр. Одеса" required maxlength="120" style="width:100%;box-sizing:border-box;padding:15px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;background:#fff;font-family:inherit;">
           <div id="cityList" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;max-height:230px;overflow-y:auto;z-index:20;box-shadow:0 12px 28px rgba(15,23,42,0.18);"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:-4px;">
+          <span class="cityTag" style="cursor:pointer;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#334155;">Київ</span>
+          <span class="cityTag" style="cursor:pointer;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#334155;">Одеса</span>
+          <span class="cityTag" style="cursor:pointer;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#334155;">Львів</span>
+          <span class="cityTag" style="cursor:pointer;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#334155;">Дніпро</span>
+          <span class="cityTag" style="cursor:pointer;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#334155;">Харків</span>
         </div>
 
         <label for="cWarehouse" style="font-size:14px;font-weight:700;margin-bottom:-6px;">Відділення або поштомат</label>
@@ -144,19 +187,18 @@ const REVIEWS = [];
 
 const DEFAULT_PRODUCT = {
   title: 'Автоматичний Робот-пилосос Ximei Mop White розумний на акумуляторі',
-  subtitle: 'Потужне всмоктування 1500PA, низький шум, час роботи 3 години, площа прибирання до 150 м2',
+  subtitle: 'Сухе прибирання та вологе протирання мікрофіброю, тихий мотор, зручна USB-зарядка',
   price: 820,
   oldPrice: 1260,
   cost: 448,
   photos: [
     'https://www.websklad.biz.ua/storage/8073/pcuajvf.jpg',
-    'https://www.websklad.biz.ua/storage/8074/conversions/pcuajvf-1-thumb.jpg',
     'https://www.websklad.biz.ua/storage/8076/conversions/kjcv-thumb.jpg'
   ],
   features: [
-    'Всмоктування 1500PA для ефективної чистки',
-    'Час роботи близько 3 годин на одному заряді',
-    'Площа прибирання 100-150 квадратних метрів',
+    'Сухе прибирання та вологе протирання мікрофіброю',
+    'Автономна робота до 60 хвилин на одному заряді',
+    'Зручна зарядка через USB',
     'Низький рівень шуму менше 50 дБ'
   ]
 };
@@ -281,6 +323,38 @@ if ('IntersectionObserver' in window) {
   }).observe($('order'));
 }
 
+// ---------- Маска телефону ----------
+$('cPhone').addEventListener('input', () => {
+  let d = $('cPhone').value.replace(/\D/g, '');
+  if (d.startsWith('380')) d = d.slice(2);
+  if (!d.startsWith('0')) d = '0' + d;
+  d = d.slice(0, 10);
+  if (d === '0') { $('cPhone').value = ''; return; }
+  let out = '+38 (' + d.slice(0, 3);
+  if (d.length > 3) out += ') ' + d.slice(3, 6); else if (d.length === 3) out += ')';
+  if (d.length > 6) out += '-' + d.slice(6, 8);
+  if (d.length > 8) out += '-' + d.slice(8, 10);
+  $('cPhone').value = out;
+});
+
+// ---------- Швидкі теги міст ----------
+document.querySelectorAll('.cityTag').forEach(tag => {
+  tag.addEventListener('click', () => {
+    cityInput.value = tag.textContent;
+    cityInput.dispatchEvent(new Event('input'));
+  });
+});
+
+// ---------- InitiateCheckout: один раз при першій взаємодії з формою ----------
+let checkoutFired = false;
+['cName', 'cPhone', 'cCity', 'cWarehouse'].forEach(id => {
+  $(id).addEventListener('focus', () => {
+    if (checkoutFired) return;
+    checkoutFired = true;
+    if (typeof fbq === 'function') fbq('track', 'InitiateCheckout');
+  }, { once: true });
+});
+
 // ---------- Нова Пошта ----------
 const cityInput = $('cCity'), cityList = $('cityList'), whInput = $('cWarehouse'), whList = $('whList');
 let cityRef = '', cityTimer, whTimer, cityReq = 0, whReq = 0;
@@ -362,12 +436,15 @@ function showError(text) {
   $('errBox').style.display = text ? 'block' : 'none';
 }
 
+let orderSending = false;
 $('orderForm').addEventListener('submit', async e => {
   e.preventDefault();
+  if (orderSending) return;
   showError('');
   const phone = normalizePhone($('cPhone').value);
   if (!phone) { showError('Перевірте номер телефону: потрібен формат +380XXXXXXXXX.'); $('cPhone').focus(); return; }
 
+  orderSending = true;
   const btn = $('subBtn');
   btn.disabled = true;
   btn.textContent = 'Відправляємо...';
@@ -388,10 +465,12 @@ $('orderForm').addEventListener('submit', async e => {
       })
     });
     if (!r.ok) throw new Error('HTTP ' + r.status);
+    if (typeof fbq === 'function') fbq('track', 'Lead', { value: Number(p.price), currency: 'UAH' });
     $('orderForm').style.display = 'none';
     $('msgBox').style.display = 'block';
     $('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
+    orderSending = false;
     showError('Не вдалося відправити заявку. Перевірте інтернет і спробуйте ще раз.');
     btn.disabled = false;
     btn.textContent = 'ЗАМОВИТИ ЗІ ЗНИЖКОЮ';
@@ -400,3 +479,4 @@ $('orderForm').addEventListener('submit', async e => {
 </script>
 </body>
 </html>
+
